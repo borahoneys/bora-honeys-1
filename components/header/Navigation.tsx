@@ -91,12 +91,7 @@ const Navigation = () => {
       })),
       images: [],
     },
-    {
-      name: "MEN",
-      href: "/men",
-      submenuItems: [],
-      images: [],
-    },
+    // MEN is hidden until a /men page exists.
     {
       name: "BESPOKE COUTURE BY BORA HONEY'S",
       href: "/bespoke-couture",
