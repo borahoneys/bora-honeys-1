@@ -1,0 +1,97 @@
+{
+ "_id": "6a3512e56b1a07d5974725f0",
+ "__v": 0,
+ "createdAt": "2026-06-19T09:59:01.173Z",
+ "sections": [
+  {
+   "type": "image",
+   "desktopImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/f673f9aa-4a19-45a9-a3ad-780ea9fdea3b.webp",
+    "publicId": "bora-honeys/homepage/f673f9aa-4a19-45a9-a3ad-780ea9fdea3b.webp"
+   },
+   "mobileImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/d6e211bd-d88b-4e07-a9eb-28d7ff6998f7.webp",
+    "publicId": "bora-honeys/homepage/d6e211bd-d88b-4e07-a9eb-28d7ff6998f7.webp"
+   },
+   "isActive": true,
+   "order": 0,
+   "_id": "6a4bc4e61e33419fe929595f"
+  },
+  {
+   "type": "image",
+   "desktopImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/95da17fa-98ad-446a-9123-2c1592f4a071.webp",
+    "publicId": "bora-honeys/homepage/95da17fa-98ad-446a-9123-2c1592f4a071.webp"
+   },
+   "mobileImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/df87ea71-5deb-471e-a58a-6a2d7f401918.webp",
+    "publicId": "bora-honeys/homepage/df87ea71-5deb-471e-a58a-6a2d7f401918.webp"
+   },
+   "isActive": true,
+   "order": 1,
+   "_id": "6a4bc4e61e33419fe9295960"
+  },
+  {
+   "type": "video",
+   "video": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/6add5c49-826f-41d6-b22c-2c6497ab5c1d.mp4",
+    "publicId": "bora-honeys/homepage/6add5c49-826f-41d6-b22c-2c6497ab5c1d.mp4",
+    "poster": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/106102c9-1cec-43e8-b838-6c53fc1b400a.jpg"
+   },
+   "isActive": true,
+   "order": 2,
+   "_id": "6a4bc4e61e33419fe9295961"
+  },
+  {
+   "type": "video",
+   "video": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/66b1523b-8d11-4a0f-8f3c-74ac005ac149.mp4",
+    "publicId": "bora-honeys/homepage/66b1523b-8d11-4a0f-8f3c-74ac005ac149.mp4",
+    "poster": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/bf292060-2e34-4788-b6b0-549133f36f36.jpg"
+   },
+   "isActive": true,
+   "order": 3,
+   "_id": "6a4bc4e61e33419fe9295962"
+  },
+  {
+   "type": "video",
+   "video": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/86d70558-40b4-4d7c-9b71-06a213b83490.mp4",
+    "publicId": "bora-honeys/homepage/86d70558-40b4-4d7c-9b71-06a213b83490.mp4",
+    "poster": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/f6cfce2e-379e-4d6c-b071-953e5d1913b3.jpg"
+   },
+   "isActive": true,
+   "order": 4,
+   "_id": "6a4bc4e61e33419fe9295963"
+  },
+  {
+   "type": "image",
+   "desktopImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/96fdbb86-86e4-40c4-b398-bea2697b7050.webp",
+    "publicId": "bora-honeys/homepage/96fdbb86-86e4-40c4-b398-bea2697b7050.webp"
+   },
+   "mobileImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/8a50c704-231e-438d-b4d4-fe774b13dfe9.webp",
+    "publicId": "bora-honeys/homepage/8a50c704-231e-438d-b4d4-fe774b13dfe9.webp"
+   },
+   "isActive": true,
+   "order": 5,
+   "_id": "6a4bc4e61e33419fe9295964"
+  },
+  {
+   "type": "image",
+   "desktopImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/2421b117-6d4d-40df-b879-7bdb46cdec10.webp",
+    "publicId": "bora-honeys/homepage/2421b117-6d4d-40df-b879-7bdb46cdec10.webp"
+   },
+   "mobileImage": {
+    "url": "https://bora-honey-bucket-737759272707-ap-southeast-2-an.s3.ap-southeast-2.amazonaws.com/bora-honeys/homepage/4548a8b0-2bab-4601-a77b-4e48cb936a5a.webp",
+    "publicId": "bora-honeys/homepage/4548a8b0-2bab-4601-a77b-4e48cb936a5a.webp"
+   },
+   "isActive": true,
+   "order": 6,
+   "_id": "6a4bc4e61e33419fe9295965"
+  }
+ ],
+ "updatedAt": "2026-11-26T11:53:10.198Z"
+}
