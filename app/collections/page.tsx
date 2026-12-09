@@ -20,7 +20,8 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   alternates: { canonical: '/collections' },
   title: 'Collections: Luxury Indian Couture',
-  description: 'Explore our curated collections.',
+  description:
+    "Every BORA HONEY'S collection, from Line Art (2023) to Rebirth (2026): hand-embroidered luxury Indian couture, made in India, shipped worldwide.",
 }
 
 interface PopulatedCollection {

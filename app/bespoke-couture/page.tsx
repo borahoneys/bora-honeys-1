@@ -8,9 +8,9 @@ import SmartImage from '@/components/ui/SmartImage'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/bespoke-couture' },
-  title: 'Bespoke Couture: Custom Indian Bridal & Occasion Wear',
+  title: 'Bespoke Couture: Custom Indian Bridal Wear',
   description:
-    'At BORA HONEY\'S Couture, we believe that true luxury is deeply personal. Our Bespoke Couture service offers an exclusive design experience where every garment is imagined, designed, and handcrafted specifically for you.',
+    "Bespoke bridal and occasion couture by BORA HONEY'S: a one-to-one design service where every lehenga or gown is designed and hand-embroidered for you in India.",
 }
 
 // const customisations = [

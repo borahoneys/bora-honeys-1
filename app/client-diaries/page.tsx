@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   alternates: { canonical: '/client-diaries' },
   title: 'Client Diaries',
-  description: 'Stories and experiences from the BORA HONEY\'S family.',
+  description: "Real brides and clients in BORA HONEY'S couture: wedding stories, fittings and celebrations in hand-embroidered lehengas and gowns from New Delhi.",
 }
 
 export default async function ClientDiariesPage() {

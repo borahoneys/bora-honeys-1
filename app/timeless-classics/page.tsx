@@ -44,7 +44,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getEditorialPage('timeless-classics')
   return {
     title: data.title || 'Timeless Classics',
-    description: clip(data.description),
+    description:
+      clip(data.description) ??
+      "Timeless Classics by BORA HONEY'S: signature hand-embroidered lehengas and couture sets that outlast seasons. Made in India, shipped worldwide.",
     alternates: { canonical: '/timeless-classics' },
   }
 }

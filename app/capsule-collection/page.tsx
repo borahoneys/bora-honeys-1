@@ -44,7 +44,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getEditorialPage('capsule-collection')
   return {
     title: data.title || 'Capsule Collection',
-    description: clip(data.description),
+    description:
+      clip(data.description) ??
+      "The BORA HONEY'S Capsule Collection: a tight edit of hand-embroidered couture sets and lehengas, made in India in small runs and shipped worldwide.",
     alternates: { canonical: '/capsule-collection' },
   }
 }

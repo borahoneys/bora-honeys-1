@@ -1,4 +1,6 @@
-import { clip } from '@/lib/seo'
+import { cache } from 'react'
+import { clip, brandedTitle, listingJsonLd } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -33,7 +35,7 @@ interface PopulatedProduct {
   isActive: boolean
 }
 
-async function getCategoryWithProducts(slug: string) {
+const getCategoryWithProducts = cache(async (slug: string) => {
   await connectDB()
 
   const category = await Category.findOne({ slug, isActive: true }).lean()
@@ -46,16 +48,21 @@ async function getCategoryWithProducts(slug: string) {
     .lean()
 
   return { category, products: products as unknown as PopulatedProduct[] }
-}
+})
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const data = await getCategoryWithProducts(slug)
   if (!data) return { title: 'Category Not Found' }
+  const title = brandedTitle(`${data.category.name} | Luxury Indian Couture`)
+  const description = clip(data.category.description) ?? `Shop ${data.category.name} by BORA HONEY'S. Luxury Indian couture, hand-embroidered and shipped worldwide.`
+  const image = data.products.find((p) => p.images?.[0])?.images[0].url
   return {
-    title: data.category.name,
-    description: clip(data.category.description) ?? `Shop ${data.category.name} by BORA HONEY'S. Luxury Indian couture, hand-embroidered and shipped worldwide.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/categories/${slug}` },
+    openGraph: { title, description, url: `/categories/${slug}`, images: image ? [{ url: image, alt: data.category.name }] : undefined },
+    twitter: { card: 'summary_large_image', title, description, images: image ? [image] : undefined },
   }
 }
 
@@ -66,9 +73,17 @@ export default async function CategoryPage({ params }: PageProps) {
   if (!data) notFound()
 
   const { category, products } = data
+  const jsonLd = listingJsonLd({
+    name: category.name,
+    path: `/categories/${slug}`,
+    description: clip(category.description),
+    parent: { name: 'All Pieces', path: '/products' },
+    products,
+  })
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={jsonLd} />
       <Header />
 
       <main className="pt-20">

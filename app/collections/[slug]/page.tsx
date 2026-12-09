@@ -1,4 +1,6 @@
-import { clip } from '@/lib/seo'
+import { cache } from 'react'
+import { clip, brandedTitle, collectionDisplayName, listingJsonLd } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -34,7 +36,7 @@ interface PopulatedProduct {
   isActive: boolean
 }
 
-async function getCollection(slug: string) {
+const getCollection = cache(async (slug: string) => {
   await connectDB()
   Product.modelName
   Category.modelName
@@ -46,17 +48,22 @@ async function getCollection(slug: string) {
       select: 'name slug price images categories isActive',
     })
     .lean()
-}
+})
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const collection = await getCollection(slug)
   if (!collection) return { title: 'Collection Not Found' }
+  const name = collectionDisplayName(collection.name)
+  const title = brandedTitle(`${name} | Luxury Indian Couture`)
+  const description = clip(collection.description) ?? `Explore ${name} by BORA HONEY'S. Luxury Indian couture, hand-embroidered and shipped worldwide.`
+  const image = collection.image?.url ?? (collection.products as unknown as PopulatedProduct[])?.find((p) => p?.images?.[0])?.images[0].url
   return {
-    title: collection.name,
-    description: clip(collection.description) ?? `Explore the ${collection.name} collection by BORA HONEY'S. Luxury Indian couture, hand-embroidered and shipped worldwide.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/collections/${slug}` },
-    openGraph: { title: collection.name, url: `/collections/${slug}`, images: collection.image?.url ? [collection.image.url] : undefined },
+    openGraph: { title, description, url: `/collections/${slug}`, images: image ? [{ url: image, alt: name }] : undefined },
+    twitter: { card: 'summary_large_image', title, description, images: image ? [image] : undefined },
   }
 }
 
@@ -68,8 +75,18 @@ export default async function CollectionPage({ params }: PageProps) {
 
   const products = (collection.products as unknown as PopulatedProduct[]).filter(p => p.isActive)
 
+  const jsonLd = listingJsonLd({
+    name: collectionDisplayName(collection.name),
+    path: `/collections/${slug}`,
+    description: clip(collection.description),
+    image: collection.image?.url,
+    parent: { name: 'Collections', path: '/collections' },
+    products,
+  })
+
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={jsonLd} />
       <Header />
 
       <main className="pt-20">

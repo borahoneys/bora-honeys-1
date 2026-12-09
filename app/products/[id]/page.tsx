@@ -20,7 +20,7 @@ import ProductInfo from "@/components/products/ProductInfo"
 import ProductDescription from "@/components/products/ProductDescription"
 import type { Metadata } from 'next'
 import JsonLd from '@/components/seo/JsonLd'
-import { SITE_URL, SITE_NAME, absoluteUrl, clip } from '@/lib/seo'
+import { SITE_URL, SITE_NAME, absoluteUrl, clip, brandedTitle } from '@/lib/seo'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -40,12 +40,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = await getProduct(id)
   if (!product) return { title: 'Product Not Found' }
   const title = product.seo?.title ?? `${product.name} | Luxury Indian Couture`
-  const description =
-    clip(product.seo?.description ?? product.description) ??
-    `${product.name} by BORA HONEY'S. Hand-embroidered Indian couture, made in India and shipped worldwide.`
+  const description = clip(
+    product.seo?.description ??
+      product.description ??
+      `${product.name} by BORA HONEY'S. Hand-embroidered Indian couture, made in India and shipped worldwide.`,
+  )
   const image = product.images?.[0]?.url
   return {
-    title: { absolute: `${title} | ${SITE_NAME}` },
+    title: { absolute: brandedTitle(title) },
     description,
     keywords: product.searchKeywords?.length ? product.searchKeywords : undefined,
     alternates: { canonical: `/products/${id}` },
