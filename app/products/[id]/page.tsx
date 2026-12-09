@@ -40,9 +40,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = await getProduct(id)
   if (!product) return { title: 'Product Not Found' }
   const title = product.seo?.title ?? `${product.name} | Luxury Indian Couture`
+  // `||`, not `??`: many products have an empty description, which must fall through.
   const description = clip(
-    product.seo?.description ??
-      product.description ??
+    product.seo?.description ||
+      product.description ||
       `${product.name} by BORA HONEY'S. Hand-embroidered Indian couture, made in India and shipped worldwide.`,
   )
   const image = product.images?.[0]?.url
