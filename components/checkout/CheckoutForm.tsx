@@ -299,7 +299,7 @@ export default function CheckoutForm({ userEmail, defaultAddress }: CheckoutForm
                   <p className="text-xs text-muted-foreground">Qty {item.quantity}</p>
                 </div>
                 <p className="text-sm text-foreground">
-                  ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
+                  ₹{((item.product.price ?? 0) * item.quantity).toLocaleString("en-IN")}
                 </p>
               </div>
             </div>

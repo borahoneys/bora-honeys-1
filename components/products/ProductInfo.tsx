@@ -13,6 +13,7 @@ import {
 import { Minus, Plus, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
+import { displayPrice, hasPublicPrice, whatsappLink, WHATSAPP_NUMBER } from "@/lib/pricing";
 
 interface CategoryRef { _id: string; name: string; slug: string }
 
@@ -30,7 +31,7 @@ interface ProductInfoProps {
   whatsappNumber?: string
 }
 
-const ProductInfo = ({ productId, name, price, color, styleCode, numberOfPieces, composition, collectionName, categories, stock, whatsappNumber = "919138881112" }: ProductInfoProps) => {
+const ProductInfo = ({ productId, name, price, color, styleCode, numberOfPieces, composition, collectionName, categories, stock, whatsappNumber = WHATSAPP_NUMBER }: ProductInfoProps) => {
   const [quantity, setQuantity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
@@ -67,7 +68,7 @@ const ProductInfo = ({ productId, name, price, color, styleCode, numberOfPieces,
               <>
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link href={`/category/${primaryCategory.slug}`}>{primaryCategory.name}</Link>
+                    <Link href={`/categories/${primaryCategory.slug}`}>{primaryCategory.name}</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
@@ -96,11 +97,9 @@ const ProductInfo = ({ productId, name, price, color, styleCode, numberOfPieces,
           <h1 className="text-2xl md:text-3xl font-light text-foreground">{name}</h1>
         </div>
         <div className="pt-2 flex items-baseline gap-3">
-          {price != null && price > 0 ? (
-            <p className="text-lg font-light text-foreground">₹{price.toLocaleString('en-IN')}</p>
-          ) : (
-            <p className="text-lg font-light text-muted-foreground">Price on Request</p>
-          )}
+          <p className={`text-lg font-light ${hasPublicPrice(price) ? 'text-foreground' : 'text-muted-foreground'}`}>
+            {displayPrice(price)}
+          </p>
         </div>
       </div>
 
@@ -185,7 +184,7 @@ const ProductInfo = ({ productId, name, price, color, styleCode, numberOfPieces,
           className="w-full h-12 font-light rounded-none border-foreground text-foreground hover:bg-foreground/5"
         >
           <a
-            href={`https://wa.me/${whatsappNumber}?text=Hi, I'm interested in ${encodeURIComponent(name)}`}
+            href={whatsappLink(`Hi, I'm interested in ${name}.${hasPublicPrice(price) ? '' : ' Could you please share the price?'}`, whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2"

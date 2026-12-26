@@ -1,3 +1,4 @@
+import { displayPrice } from '@/lib/pricing'
 import { cache } from 'react'
 import { clip, brandedTitle, listingJsonLd } from '@/lib/seo'
 import JsonLd from '@/components/seo/JsonLd'
@@ -166,7 +167,7 @@ export default async function CategoryPage({ params }: PageProps) {
                       </h3>
                       <div className="flex items-baseline gap-2 mt-2">
                         <span className="text-sm font-light text-foreground">
-                          {product.price > 0 ? `₹${product.price.toLocaleString('en-IN')}` : 'Price on Request'}
+                          {displayPrice(product.price)}
                         </span>
                       </div>
                     </div>

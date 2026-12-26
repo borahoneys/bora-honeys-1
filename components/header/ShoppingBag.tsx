@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useCart } from "@/components/cart/CartProvider";
+import { PRICES_ON_REQUEST, displayPrice, whatsappLink } from "@/lib/pricing";
 
 interface ShoppingBagProps {
   isOpen: boolean;
@@ -97,7 +98,7 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
                           <h3 className="text-sm font-medium text-foreground">{item.product.name}</h3>
                         </div>
                         <p className="text-sm font-light text-foreground">
-                          ₹{item.product.price.toLocaleString('en-IN')}
+                          {displayPrice(item.product.price)}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 mt-3">
@@ -134,6 +135,19 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
 
               {/* Subtotal and checkout */}
               <div className="border-t border-border pt-6 space-y-4">
+                {PRICES_ON_REQUEST ? (
+                  <Button asChild className="w-full rounded-none" size="lg">
+                    <a
+                      href={whatsappLink(
+                        `Hi, could you please share the price for:\n${items.map((i) => `${i.quantity} x ${i.product.name}`).join('\n')}`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Request Price on WhatsApp
+                    </a>
+                  </Button>
+                ) : (<>
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-light text-foreground">Subtotal</span>
                   <span className="text-sm font-medium text-foreground">₹{subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
@@ -153,6 +167,7 @@ const ShoppingBag = ({ isOpen, onClose, onViewFavorites }: ShoppingBagProps) => 
                     Proceed to Checkout
                   </Link>
                 </Button>
+                </>)}
 
                 <Button
                   variant="outline"

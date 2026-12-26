@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { PRICES_ON_REQUEST } from "@/lib/pricing";
 import type { Metadata } from "next";
 import { verifyCustomerSession } from "@/app/lib/dal";
 import { connectDB } from "@/lib/db/mongoose";
@@ -11,6 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default async function CheckoutPage() {
+  // No online payment while prices are on request.
+  if (PRICES_ON_REQUEST) redirect("/products");
+
   const session = await verifyCustomerSession("/checkout");
 
   await connectDB();

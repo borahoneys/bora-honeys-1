@@ -1,3 +1,4 @@
+import { canSeePrices } from '@/lib/pricing-server'
 import { connectDB } from '@/lib/db/mongoose'
 import Product from '@/lib/models/Product'
 import { auth } from '@/auth'
@@ -27,7 +28,7 @@ export async function GET(request: NextRequest) {
   if (active !== 'false') filter.isActive = true
 
   const [products, total] = await Promise.all([
-    Product.find(filter)
+    Product.find(filter, (await canSeePrices()) ? undefined : '-price')
       .populate('categories', 'name slug')
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)

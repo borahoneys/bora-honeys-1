@@ -4,6 +4,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { useState, useEffect, useCallback } from 'react'
 import { SlidersHorizontal, X, Search, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { PRICES_ON_REQUEST } from '@/lib/pricing'
 
 interface Category {
   _id: string
@@ -17,8 +18,12 @@ interface Props {
 
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest' },
-  { value: 'price_asc', label: 'Price: Low to High' },
-  { value: 'price_desc', label: 'Price: High to Low' },
+  ...(PRICES_ON_REQUEST
+    ? []
+    : [
+        { value: 'price_asc', label: 'Price: Low to High' },
+        { value: 'price_desc', label: 'Price: High to Low' },
+      ]),
   { value: 'name_asc', label: 'Name: A to Z' },
   { value: 'name_desc', label: 'Name: Z to A' },
 ]
@@ -31,8 +36,8 @@ export default function FilterPanel({ categories }: Props) {
   const currentQ = searchParams.get('q') ?? ''
   const currentCat = searchParams.get('cat') ?? ''
   const currentSort = searchParams.get('sort') ?? 'newest'
-  const currentMin = searchParams.get('min') ?? ''
-  const currentMax = searchParams.get('max') ?? ''
+  const currentMin = PRICES_ON_REQUEST ? '' : (searchParams.get('min') ?? '')
+  const currentMax = PRICES_ON_REQUEST ? '' : (searchParams.get('max') ?? '')
   const currentFeatured = searchParams.get('featured') === 'true'
 
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -187,7 +192,7 @@ export default function FilterPanel({ categories }: Props) {
       )}
 
       {/* Price Range */}
-      <div>
+      {!PRICES_ON_REQUEST && <div>
         <button
           onClick={() => setPriceOpen((o) => !o)}
           className="w-full flex items-center justify-between mb-3"
@@ -234,7 +239,7 @@ export default function FilterPanel({ categories }: Props) {
             )}
           </div>
         )}
-      </div>
+      </div>}
 
       {/* Toggles */}
       <div className="space-y-3">

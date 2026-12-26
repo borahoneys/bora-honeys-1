@@ -1,3 +1,4 @@
+import { hasPublicPrice } from '@/lib/pricing'
 import { Suspense, cache } from 'react'
 import { notFound } from 'next/navigation'
 import { connectDB } from '@/lib/db/mongoose'
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params
   const product = await getProduct(id)
   if (!product) return { title: 'Product Not Found' }
-  const title = product.seo?.title ?? `${product.name} | Luxury Indian Couture`
+  const title = product.seo?.title || `${product.name} | Luxury Indian Couture`
   // `||`, not `??`: many products have an empty description, which must fall through.
   const description = clip(
     product.seo?.description ||
@@ -92,7 +93,7 @@ async function ProductContent({ params }: PageProps) {
       category: primaryCategory?.name,
       brand: { '@type': 'Brand', name: SITE_NAME },
       url: productUrl,
-      ...(product.price > 0 && {
+      ...(hasPublicPrice(product.price) && {
         offers: {
           '@type': 'Offer',
           url: productUrl,
@@ -164,7 +165,7 @@ async function ProductContent({ params }: PageProps) {
               <ProductInfo
                 productId={product._id}
                 name={product.name}
-                price={product.price}
+                price={hasPublicPrice(product.price) ? product.price : undefined}
                 color={product.color}
                 styleCode={product.styleCode}
                 numberOfPieces={product.numberOfPieces}

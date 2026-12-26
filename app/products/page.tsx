@@ -1,3 +1,4 @@
+import { displayPrice, PRICES_ON_REQUEST } from '@/lib/pricing'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -60,12 +61,11 @@ async function fetchPageData(sp: Awaited<SP>) {
   const priceFilter: Record<string, number> = {}
   if (!isNaN(minRaw) && minRaw >= 0) priceFilter.$gte = minRaw
   if (!isNaN(maxRaw) && maxRaw > 0) priceFilter.$lte = maxRaw
-  if (Object.keys(priceFilter).length) filter.price = priceFilter
+  if (!PRICES_ON_REQUEST && Object.keys(priceFilter).length) filter.price = priceFilter
 
   const sortMap: Record<string, [string, 1 | -1][]> = {
     newest: [['createdAt', -1]],
-    price_asc: [['price', 1]],
-    price_desc: [['price', -1]],
+    ...(!PRICES_ON_REQUEST && { price_asc: [['price', 1]], price_desc: [['price', -1]] }),
     name_asc: [['name', 1]],
     name_desc: [['name', -1]],
   }
@@ -231,7 +231,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
                           </h3>
                           <div className="flex items-baseline gap-2 mt-2">
                             <span className="text-sm font-light text-foreground">
-                              {product.price > 0 ? `₹${product.price.toLocaleString('en-IN')}` : 'Price on Request'}
+                              {displayPrice(product.price)}
                             </span>
                           </div>
                         </div>

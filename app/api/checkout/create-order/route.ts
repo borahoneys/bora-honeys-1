@@ -1,3 +1,4 @@
+import { PRICES_ON_REQUEST } from '@/lib/pricing'
 import { auth } from '@/auth'
 import { connectDB } from '@/lib/db/mongoose'
 import Cart from '@/lib/models/Cart'
@@ -18,6 +19,10 @@ export async function POST(request: Request) {
   const session = await auth()
   if (!session?.user) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  if (PRICES_ON_REQUEST) {
+    return Response.json({ error: 'Prices are on request. Please message us on WhatsApp to order.' }, { status: 400 })
   }
 
   const body = await request.json()

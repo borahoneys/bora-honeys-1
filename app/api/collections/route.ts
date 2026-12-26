@@ -1,3 +1,4 @@
+import { canSeePrices } from '@/lib/pricing-server'
 import { connectDB } from '@/lib/db/mongoose'
 import Collection from '@/lib/models/Collection'
 import { auth } from '@/auth'
@@ -11,7 +12,7 @@ export async function GET(request: NextRequest) {
   await connectDB()
   const withProducts = request.nextUrl.searchParams.get('withProducts') === 'true'
   let query = Collection.find().sort({ name: 1 })
-  if (withProducts) query = query.populate('products', 'name slug images price isActive')
+  if (withProducts) query = query.populate('products', `name slug images isActive${(await canSeePrices()) ? ' price' : ''}`)
   const collections = await query.lean()
   return Response.json(collections)
 }

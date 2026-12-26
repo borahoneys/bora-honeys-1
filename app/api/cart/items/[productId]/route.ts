@@ -1,10 +1,11 @@
+import { PRICES_ON_REQUEST } from '@/lib/pricing'
 import { auth } from '@/auth'
 import { connectDB } from '@/lib/db/mongoose'
 import Cart from '@/lib/models/Cart'
 import Product from '@/lib/models/Product'
 import { z } from 'zod'
 
-const populateOptions = 'name slug price images stock isActive'
+const populateOptions = `name slug images stock isActive${PRICES_ON_REQUEST ? '' : ' price'}`
 
 interface RouteContext {
   params: Promise<{ productId: string }>

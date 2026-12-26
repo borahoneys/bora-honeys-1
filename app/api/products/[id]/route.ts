@@ -1,3 +1,4 @@
+import { canSeePrices } from '@/lib/pricing-server'
 import { connectDB } from '@/lib/db/mongoose'
 import Product from '@/lib/models/Product'
 import { auth } from '@/auth'
@@ -7,7 +8,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   await connectDB()
   const categorySchemaRegistering = Category.modelName;
   const { id } = await params
-  const product = await Product.findById(id).populate('categories', 'name slug').lean()
+  const product = await Product.findById(id, (await canSeePrices()) ? undefined : '-price').populate('categories', 'name slug').lean()
   if (!product) return Response.json({ error: 'Not found' }, { status: 404 })
   return Response.json(product)
 }

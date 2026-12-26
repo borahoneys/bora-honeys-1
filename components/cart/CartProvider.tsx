@@ -7,7 +7,8 @@ export interface CartProduct {
   _id: string;
   name: string;
   slug: string;
-  price: number;
+  /** Left out by the API while prices are on request. */
+  price?: number;
   images: { url: string }[];
   stock: number;
 }
@@ -115,7 +116,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + (item.product.price ?? 0) * item.quantity, 0);
 
   return (
     <CartContext.Provider
