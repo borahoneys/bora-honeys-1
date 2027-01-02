@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { MapPin, Phone, Mail, } from "lucide-react";
+import { setConsent } from "@/lib/analytics";
 
 const PinterestIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
@@ -114,6 +115,16 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setConsent(null)}
+                  className="group inline-flex items-center gap-2 text-sm font-light text-white/80 hover:text-primary transition-all duration-300"
+                >
+                  <span aria-hidden className="inline-block h-px w-3 bg-primary/50 group-hover:bg-primary transition-colors duration-300" />
+                  <span className="group-hover:translate-x-1 transition-transform duration-300">Cookie Settings</span>
+                </button>
+              </li>
             </ul>
           </div>
         </div>

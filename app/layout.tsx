@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import AppProviders from "@/components/providers/AppProviders";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import Analytics from "@/components/analytics/Analytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, SITE_NAME, ADDRESS, absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { preconnect } from "react-dom";
@@ -145,6 +146,7 @@ export default function RootLayout({
         />
         <AppProviders>{children}</AppProviders>
         <WhatsAppButton />
+        <Analytics />
       </body>
     </html>
   );

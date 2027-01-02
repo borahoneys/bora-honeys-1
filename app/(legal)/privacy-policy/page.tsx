@@ -195,7 +195,7 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <h3>3. Managing Cookies</h3>
-              <p>3.1 You may manage cookie preferences through your browser settings. Disabling certain cookies may affect Website functionality, including your ability to complete a purchase. A cookie consent banner will be presented on your first visit to the Website.</p>
+              <p>3.1 You may change your analytics cookie choice at any time using &ldquo;Cookie Settings&rdquo; at the foot of the Website, and manage other cookies through your browser settings. Disabling certain cookies may affect Website functionality, including your ability to complete a purchase. A cookie consent banner will be presented on your first visit to the Website.</p>
             </div>
 
             <LegalFooter />

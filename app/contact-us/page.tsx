@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Header from '@/components/header/Header'
 import Footer from '@/components/footer/footer'
 import { whatsappLink } from '@/lib/pricing'
+import { trackEvent } from '@/lib/analytics'
 
 const COUNTRY_CODES = [
     { code: '+91', label: 'IND', flag: '🇮🇳' },
@@ -56,6 +57,7 @@ export default function ContactUsPage() {
             })
             if (!res.ok) throw new Error('Submission failed')
             setStatus('success')
+            trackEvent('generate_lead', { lead_source: 'contact_form', enquiry_type: subject })
             form.reset()
             setSubject('enquire')
         } catch {
