@@ -13,6 +13,7 @@ import {
 import { connectDB } from '@/lib/db/mongoose'
 import Collection from '@/lib/models/Collection'
 import Product from '@/lib/models/Product'
+import { collectionDisplayName } from '@/lib/seo'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
@@ -100,7 +101,7 @@ export default async function CollectionsPage() {
                       {coverImage ? (
                         <Image
                           src={coverImage}
-                          alt={collection.name}
+                          alt={collectionDisplayName(collection.name)}
                           fill
                           sizes="(max-width:768px) 50vw, (max-width:1200px) 33vw, 25vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -113,7 +114,7 @@ export default async function CollectionsPage() {
                     {/* Info */}
                     <div className="p-4">
                       <h3 className="text-sm font-light text-foreground group-hover:text-primary transition-colors leading-snug">
-                        {collection.name}
+                        {collectionDisplayName(collection.name)}
                       </h3>
                       {/* <p className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mt-2">
                         {collection.products.length} {collection.products.length === 1 ? 'piece' : 'pieces'}

@@ -1,4 +1,6 @@
 import { displayPrice } from '@/lib/pricing'
+import { categoryContent, categoryName, fixLehenga } from '@/lib/catalogue'
+import Faqs from '@/components/seo/Faqs'
 import { cache } from 'react'
 import { clip, brandedTitle, listingJsonLd } from '@/lib/seo'
 import JsonLd from '@/components/seo/JsonLd'
@@ -55,14 +57,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const data = await getCategoryWithProducts(slug)
   if (!data) return { title: 'Category Not Found' }
-  const title = brandedTitle(`${data.category.name} | Luxury Indian Couture`)
-  const description = clip(data.category.description) ?? `Shop ${data.category.name} by BORA HONEY'S. Luxury Indian couture, hand-embroidered and shipped worldwide.`
+  const name = categoryName(data.category.name)
+  const content = categoryContent(slug)
+  const title = brandedTitle(content?.title ?? `${name} | Luxury Indian Couture`)
+  const description = clip(data.category.description) ?? content?.description ?? `Shop ${name} by BORA HONEY'S. Luxury Indian couture, hand-embroidered and shipped worldwide.`
   const image = data.products.find((p) => p.images?.[0])?.images[0].url
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: `/categories/${slug}` },
-    openGraph: { title, description, url: `/categories/${slug}`, images: image ? [{ url: image, alt: data.category.name }] : undefined },
+    openGraph: { title, description, url: `/categories/${slug}`, images: image ? [{ url: image, alt: name }] : undefined },
     twitter: { card: 'summary_large_image', title, description, images: image ? [image] : undefined },
   }
 }
@@ -74,10 +78,13 @@ export default async function CategoryPage({ params }: PageProps) {
   if (!data) notFound()
 
   const { category, products } = data
+  const name = categoryName(category.name)
+  const content = categoryContent(slug)
+  const intro = category.description || content?.intro
   const jsonLd = listingJsonLd({
-    name: category.name,
+    name,
     path: `/categories/${slug}`,
-    description: clip(category.description),
+    description: clip(intro),
     parent: { name: 'All Pieces', path: '/products' },
     products,
   })
@@ -98,17 +105,17 @@ export default async function CategoryPage({ params }: PageProps) {
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{category.name}</BreadcrumbPage>
+                  <BreadcrumbPage>{name}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
             <p className="text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-3">Category</p>
             <h1 className="text-3xl md:text-4xl font-light tracking-[0.08em] text-foreground mb-4">
-              {category.name}
+              {name}
             </h1>
-            {category.description && (
+            {intro && (
               <p className="text-sm font-light text-muted-foreground max-w-xl leading-relaxed mb-4">
-                {category.description}
+                {intro}
               </p>
             )}
             <p className="text-[10px] tracking-widest uppercase text-muted-foreground/40">
@@ -141,7 +148,7 @@ export default async function CategoryPage({ params }: PageProps) {
                       {product.images[0] ? (
                         <Image
                           src={product.images[0].url}
-                          alt={product.name}
+                          alt={fixLehenga(product.name)}
                           fill
                           sizes="(max-width:768px) 100vw, 50vw"
                           className="object-contain transition-transform duration-700 group-hover:scale-105"
@@ -159,11 +166,11 @@ export default async function CategoryPage({ params }: PageProps) {
                     <div className="p-4">
                       {primaryCategory && (
                         <p className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-1">
-                          {primaryCategory.name}
+                          {categoryName(primaryCategory.name)}
                         </p>
                       )}
                       <h3 className="text-sm font-light text-foreground group-hover:text-primary transition-colors leading-snug">
-                        {product.name}
+                        {fixLehenga(product.name)}
                       </h3>
                       <div className="flex items-baseline gap-2 mt-2">
                         <span className="text-sm font-light text-foreground">
@@ -177,6 +184,23 @@ export default async function CategoryPage({ params }: PageProps) {
             </div>
           )}
         </div>
+
+        {content && (
+          <div className="max-w-3xl mx-auto px-6 py-14 md:py-20 space-y-10 border-t border-border">
+            {content.sections.map(({ heading, body }) => (
+              <section key={heading}>
+                <h2 className="text-xl font-light tracking-[0.08em] text-foreground mb-3">{heading}</h2>
+                <p className="text-sm font-light text-white/70 leading-relaxed">{body}</p>
+              </section>
+            ))}
+            <Faqs faqs={content.faqs} heading="Questions and answers" />
+            <p className="text-sm font-light text-white/70">
+              Looking for your wedding outfit? See our{' '}
+              <Link href="/bridal-lehengas-delhi" className="text-primary underline underline-offset-4">designer bridal lehengas in Delhi</Link>{' '}
+              or <Link href="/contact-us" className="text-primary underline underline-offset-4">book an appointment</Link>.
+            </p>
+          </div>
+        )}
       </main>
 
       <Footer />

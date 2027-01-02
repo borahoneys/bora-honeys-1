@@ -1,5 +1,6 @@
 'use client'
 
+import { categoryName } from '@/lib/catalogue'
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { useState, useEffect, useCallback } from 'react'
 import { SlidersHorizontal, X, Search, ChevronDown } from 'lucide-react'
@@ -183,7 +184,7 @@ export default function FilterPanel({ categories }: Props) {
                       : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
-                  {cat.name}
+                  {categoryName(cat.name)}
                 </button>
               ))}
             </div>

@@ -32,7 +32,7 @@ const Footer = () => {
 
       {/* Main grid */}
       <div className="relative z-10 px-8 md:px-16 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
 
           {/* Find Us column */}
           <div>
@@ -90,6 +90,29 @@ const Footer = () => {
                     <span className="text-primary shrink-0">{icon}</span>
                     {label}
                   </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Shop column: links every page to the main categories */}
+          <div>
+            <h4 className="text-primary text-xs uppercase tracking-[0.25em] mb-6">Shop</h4>
+            <ul className="space-y-3">
+              {[
+                { label: "Bridal Lehengas in Delhi", href: "/bridal-lehengas-delhi" },
+                { label: "Flared Lehengas", href: "/categories/flared-lehngas-sets" },
+                { label: "Mermaid Lehengas", href: "/categories/mermaid-lehngas-sets" },
+                { label: "Fish Cut Lehengas", href: "/categories/fish-cut-lehngas-sets" },
+                { label: "Straight Cut Lehengas", href: "/categories/straight-cut-lehngas-sets" },
+                { label: "Gowns", href: "/categories/gowns" },
+                { label: "Co-ord Sets", href: "/categories/co-ords-set" },
+                { label: "Timeless Classics", href: "/timeless-classics" },
+              ].map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href} className="text-sm font-light text-white/80 hover:text-primary transition-colors duration-300">
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>

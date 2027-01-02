@@ -8,9 +8,9 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/house-of-bora-honeys' },
-  title: 'House of BORA HONEY\'S: The Atelier',
+  title: 'Bridal Couture Atelier in Mehrauli, Delhi',
   description:
-    'Step into the BORA HONEY\'S Atelier, where craftsmanship, artistry, and couture come together. A space dedicated to creating bespoke masterpieces.',
+    'Visit the BORA HONEY\'S atelier on Sri Aurobindo Marg, Mehrauli, New Delhi, for private bridal consultations and fittings. By appointment, 11 AM to 8 PM.',
 }
 
 const experiences = [
@@ -40,7 +40,7 @@ const atelierInfo = {
   name: 'BORA HONEY\'S COUTURE ATELIER',
   address: 'Second Floor, Ramnath House, 4, Sri Aurobindo Marg, Qila Rai Pithora, New Delhi, Delhi 110030',
   phone: '+91 9138881112',
-  email: 'info@borahoneys.com',
+  email: 'info@borahoneys.in',
   hours: {
     weekdays: '11:00 AM - 8:00 PM',
     note: 'By Appointment Only',

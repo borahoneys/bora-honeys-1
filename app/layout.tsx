@@ -114,6 +114,7 @@ export default function RootLayout({
               "@type": ["Organization", "ClothingStore"],
               "@id": `${SITE_URL}/#organization`,
               name: SITE_NAME,
+              alternateName: ["Bora Honey", "Bora Honeys", "Bora Honey's Couture"],
               url: SITE_URL,
               logo: absoluteUrl("/logo.png"),
               image: absoluteUrl(DEFAULT_OG_IMAGE),
@@ -124,6 +125,8 @@ export default function RootLayout({
               email: "info@borahoneys.in",
               telephone: "+919138881112",
               address: ADDRESS,
+              // Pin of the "Bora Honey's" listing on Google Maps.
+              geo: { "@type": "GeoCoordinates", latitude: 28.5297993, longitude: 77.1913356 },
               areaServed: "Worldwide",
               priceRange: "$$$$",
               knowsAbout: ["Indian bridal couture", "Lehenga", "Bespoke couture", "Hand embroidery"],

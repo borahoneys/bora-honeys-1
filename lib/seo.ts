@@ -34,6 +34,7 @@ export function collectionDisplayName(name: string): string {
   const cleaned = name
     .replace(/^bora honey['’]?s\s*/i, '')
     .replace(/["“”]/g, '')
+    .replace(/eexpansion/i, (w) => (w === w.toUpperCase() ? 'EXPANSION' : 'Expansion'))
     .replace(/\s*[-–—]\s*/, ': ')
     .trim()
   if (cleaned !== cleaned.toUpperCase()) return cleaned

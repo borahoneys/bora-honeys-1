@@ -1,4 +1,5 @@
 import { displayPrice } from '@/lib/pricing'
+import { categoryName, fixLehenga } from '@/lib/catalogue'
 import { cache } from 'react'
 import { clip, brandedTitle, collectionDisplayName, listingJsonLd } from '@/lib/seo'
 import JsonLd from '@/components/seo/JsonLd'
@@ -101,12 +102,12 @@ export default async function CollectionPage({ params }: PageProps) {
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>{collection.name}</BreadcrumbPage>
+                <BreadcrumbPage>{collectionDisplayName(collection.name)}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
           {/* Visually hidden; gives search engines and screen readers the page title. */}
-          <h1 className="sr-only">{collection.name}</h1>
+          <h1 className="sr-only">BORA HONEY&apos;S {collectionDisplayName(collection.name)}</h1>
           {/* {collection.subheading && (
             <p className="text-base tracking-[0.15em] mb-3 uppercase px-6 text-muted-foreground mb-3">
               {collection.subheading}
@@ -125,7 +126,7 @@ export default async function CollectionPage({ params }: PageProps) {
             <div className="relative w-full h-[70vh] md:h-[85vh] overflow-hidden bg-muted/20">
               <Image
                 src={collection.image.url}
-                alt={collection.name}
+                alt={collectionDisplayName(collection.name)}
                 fill
                 sizes="100vw"
                 className="object-contain"
@@ -179,7 +180,7 @@ export default async function CollectionPage({ params }: PageProps) {
                       {product.images[0] ? (
                         <Image
                           src={product.images[0].url}
-                          alt={product.name}
+                          alt={fixLehenga(product.name)}
                           fill
                           sizes="(max-width:768px) 100vw, 50vw"
                           className="object-contain transition-transform duration-700 group-hover:scale-105"
@@ -197,11 +198,11 @@ export default async function CollectionPage({ params }: PageProps) {
                     <div className="p-4">
                       {primaryCategory && (
                         <p className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-1">
-                          {primaryCategory.name}
+                          {categoryName(primaryCategory.name)}
                         </p>
                       )}
                       <h3 className="text-sm font-light text-foreground group-hover:text-primary transition-colors leading-snug">
-                        {product.name}
+                        {fixLehenga(product.name)}
                       </h3>
                       <div className="flex items-baseline gap-2 mt-2">
                         <span className="text-sm font-light text-foreground">

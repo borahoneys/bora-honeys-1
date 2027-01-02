@@ -12,9 +12,9 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: 'BORA HONEY\'S | Luxury Indian Couture | New Collection 2026',
+  title: { absolute: "BORA HONEY'S | Designer Bridal Lehengas & Couture, Delhi" },
   description:
-    'Luxury Indian Couture. Hand-Embroidered, Custom Made in India, Shipping Worldwide. New Collection 2026, Bespoke Couture, Timeless Classics.',
+    "Hand-embellished bridal lehengas, gowns and bespoke couture by designer Honey Nanda. Made to order in India. Visit our Mehrauli, New Delhi atelier by appointment.",
 }
 
 interface ImageAsset { url: string; publicId: string; poster?: string }
@@ -37,8 +37,33 @@ export default function HomePage() {
       <Suspense fallback={<div className="w-full h-svh bg-muted/30 animate-pulse" />}>
         <HomeSections />
       </Suspense>
+      <AboutStrip />
       <Footer />
     </div>
+  )
+}
+
+/** Short introduction under the photos and videos; it gives Google text to understand the homepage. */
+function AboutStrip() {
+  const link = 'text-primary underline underline-offset-4'
+  return (
+    <section className="bg-background px-6 py-16 md:py-24 text-center">
+      <h2 className="text-2xl md:text-3xl font-light tracking-[0.1em] text-foreground mb-6">Bridal Couture, Made for You</h2>
+      <p className="max-w-2xl mx-auto text-sm font-light text-white/70 leading-relaxed">
+        BORA HONEY&apos;S is a New Delhi couture label founded by designer Honey Nanda. Our artisans hand-embellish every{' '}
+        <Link href="/bridal-lehengas-delhi" className={link}>bridal lehenga</Link>,{' '}
+        <Link href="/categories/gowns" className={link}>reception gown</Link> and{' '}
+        <Link href="/categories/fish-cut-lehngas-sets" className={link}>fish cut lehenga</Link> to order. Choose a piece from
+        our collections or create your own with our <Link href="/bespoke-couture" className={link}>bespoke couture</Link>{' '}
+        service, at our Mehrauli atelier or by video.
+      </p>
+      <Link
+        href="/contact-us"
+        className="mt-10 inline-block bg-primary text-primary-foreground px-10 py-3.5 text-xs tracking-[0.3em] uppercase hover:opacity-90 transition-opacity"
+      >
+        Book an Appointment
+      </Link>
+    </section>
   )
 }
 

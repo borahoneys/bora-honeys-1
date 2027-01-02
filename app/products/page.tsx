@@ -1,4 +1,5 @@
 import { displayPrice, PRICES_ON_REQUEST } from '@/lib/pricing'
+import { categoryName, fixLehenga } from '@/lib/catalogue'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -36,7 +37,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
     title: page > 1 ? `Shop All Pieces | Page ${page}` : 'Shop Indian Couture: Lehengas, Gowns & Bridal Wear',
     description:
       "Browse the complete BORA HONEY'S collection of hand-embroidered Indian couture: bridal lehengas, gowns and occasion wear. Made in India, shipped worldwide.",
-    alternates: { canonical: '/products' },
+    alternates: { canonical: page > 1 && !filtered ? `/products?page=${page}` : '/products' },
     robots: filtered ? { index: false, follow: true } : undefined,
   }
 }
@@ -205,7 +206,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
                           {product.images[0] ? (
                             <Image
                               src={product.images[0].url}
-                              alt={product.name}
+                              alt={fixLehenga(product.name)}
                               fill
                               sizes="(max-width:768px) 100vw, 50vw"
                               className="object-contain transition-transform duration-700 group-hover:scale-105"
@@ -223,11 +224,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
                         <div className="p-4">
                           {primaryCategory && (
                             <p className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-1">
-                              {primaryCategory.name}
+                              {categoryName(primaryCategory.name)}
                             </p>
                           )}
                           <h3 className="text-sm font-light text-foreground group-hover:text-primary transition-colors leading-snug">
-                            {product.name}
+                            {fixLehenga(product.name)}
                           </h3>
                           <div className="flex items-baseline gap-2 mt-2">
                             <span className="text-sm font-light text-foreground">

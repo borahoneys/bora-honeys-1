@@ -1,5 +1,6 @@
 import { displayPrice } from '@/lib/pricing'
 import { clip } from '@/lib/seo'
+import { categoryName, fixLehenga } from '@/lib/catalogue'
 export const dynamic = 'force-dynamic'
 
 import Image from 'next/image'
@@ -49,6 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
       clip(data.description) ??
       "The BORA HONEY'S Capsule Collection: a tight edit of hand-embroidered couture sets and lehengas, made in India in small runs and shipped worldwide.",
     alternates: { canonical: '/capsule-collection' },
+    // Kept out of Google until there is something on the page.
+    robots: data.products?.length || data.heroSections?.length ? undefined : { index: false, follow: true },
   }
 }
 
@@ -136,7 +139,7 @@ export default async function CapsuleCollectionPage() {
                     className="group bg-background block overflow-hidden">
                     <div className="relative aspect-[3/4] overflow-hidden bg-muted/20">
                       {product.images[0] ? (
-                        <Image src={product.images[0].url} alt={product.name} fill
+                        <Image src={product.images[0].url} alt={fixLehenga(product.name)} fill
                           sizes="(max-width:768px) 50vw, (max-width:1200px) 33vw, 25vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       ) : (
@@ -145,9 +148,9 @@ export default async function CapsuleCollectionPage() {
                     </div>
                     <div className="p-4">
                       {primaryCategory && (
-                        <p className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-1">{primaryCategory.name}</p>
+                        <p className="text-[9px] tracking-[0.3em] uppercase text-muted-foreground mb-1">{categoryName(primaryCategory.name)}</p>
                       )}
-                      <h3 className="text-sm font-light text-foreground group-hover:text-primary transition-colors leading-snug">{product.name}</h3>
+                      <h3 className="text-sm font-light text-foreground group-hover:text-primary transition-colors leading-snug">{fixLehenga(product.name)}</h3>
                       <div className="flex items-baseline gap-2 mt-2">
                         <span className="text-sm font-light text-foreground">{displayPrice(product.price)}</span>
                       </div>

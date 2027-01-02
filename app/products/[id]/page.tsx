@@ -1,4 +1,6 @@
 import { hasPublicPrice } from '@/lib/pricing'
+import { categoryName, fixLehenga, pieceSummary } from '@/lib/catalogue'
+import PieceGrid, { type Piece } from '@/components/products/PieceGrid'
 import { Suspense, cache } from 'react'
 import { notFound } from 'next/navigation'
 import { connectDB } from '@/lib/db/mongoose'
@@ -36,16 +38,27 @@ const getProduct = cache(async (slug: string) => {
   return product ? JSON.parse(JSON.stringify(product)) : null
 })
 
+/** The next four pieces in the same category, wrapping round, so every piece is linked from others. */
+async function getRelated(id: string, categoryId?: string): Promise<Piece[]> {
+  const filter = { isActive: true, ...(categoryId && { categories: categoryId }) }
+  const find = (range: object, limit: number) =>
+    Product.find({ ...filter, _id: range }).sort({ _id: 1 }).limit(limit).select('name slug price images').lean()
+  const next = await find({ $gt: id }, 4)
+  const wrapped = next.length < 4 ? await find({ $lt: id }, 4 - next.length) : []
+  return [...next, ...wrapped] as unknown as Piece[]
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params
   const product = await getProduct(id)
   if (!product) return { title: 'Product Not Found' }
-  const title = product.seo?.title || `${product.name} | Luxury Indian Couture`
-  // `||`, not `??`: many products have an empty description, which must fall through.
+  const name = fixLehenga(product.name)
+  const title = fixLehenga(product.seo?.title || `${name} | Luxury Indian Couture`)
+  // `||`, not `??`: many products have an empty SEO description, which must fall through.
+  // Their main descriptions repeat between similar pieces, so a unique summary is used instead.
   const description = clip(
     product.seo?.description ||
-      product.description ||
-      `${product.name} by BORA HONEY'S. Hand-embroidered Indian couture, made in India and shipped worldwide.`,
+      pieceSummary(product.name, product.keyFeatures),
   )
   const image = product.images?.[0]?.url
   return {
@@ -53,7 +66,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     keywords: product.searchKeywords?.length ? product.searchKeywords : undefined,
     alternates: { canonical: `/products/${id}` },
-    openGraph: { title, description, url: `/products/${id}`, type: 'website', images: image ? [{ url: image, alt: product.imageAltText ?? product.name }] : undefined },
+    openGraph: { title, description, url: `/products/${id}`, type: 'website', images: image ? [{ url: image, alt: product.imageAltText || name }] : undefined },
     twitter: { card: 'summary_large_image', title, description, images: image ? [image] : undefined },
   }
 }
@@ -73,10 +86,12 @@ async function ProductContent({ params }: PageProps) {
   const images = (product.images ?? []).map((img: { url: string }) => img.url)
   const categories = ((product.categories as unknown as Array<{ _id: { toString(): string }; name: string; slug: string }>) ?? []).map(c => ({
     _id: c._id.toString(),
-    name: c.name,
+    name: categoryName(c.name),
     slug: c.slug,
   }))
   const primaryCategory = categories[0]
+  const name = fixLehenga(product.name)
+  const related = await getRelated(product._id, primaryCategory?._id)
   const productUrl = absoluteUrl(`/products/${id}`)
   const jsonLd = [
     // Google rejects a Product without a price or reviews, so it is left out while prices are on request.
@@ -113,7 +128,7 @@ async function ProductContent({ params }: PageProps) {
         ...(primaryCategory
           ? [{ '@type': 'ListItem', position: 3, name: primaryCategory.name, item: absoluteUrl(`/categories/${primaryCategory.slug}`) }]
           : []),
-        { '@type': 'ListItem', position: primaryCategory ? 4 : 3, name: product.name, item: productUrl },
+        { '@type': 'ListItem', position: primaryCategory ? 4 : 3, name, item: productUrl },
       ],
     },
   ]
@@ -151,19 +166,19 @@ async function ProductContent({ params }: PageProps) {
                   </>
                 )}
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{product.name}</BreadcrumbPage>
+                  <BreadcrumbPage>{name}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-            <ProductImageGallery images={images} altText={product.imageAltText} />
+            <ProductImageGallery images={images} altText={product.imageAltText || name} />
 
             <div className="lg:pl-12 mt-8 lg:mt-0 lg:sticky lg:top-6 lg:h-fit">
               <ProductInfo
                 productId={product._id}
-                name={product.name}
+                name={name}
                 price={hasPublicPrice(product.price) ? product.price : undefined}
                 color={product.color}
                 styleCode={product.styleCode}
@@ -189,6 +204,13 @@ async function ProductContent({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {related.length > 0 && (
+          <section className="px-6 pt-16">
+            <h2 className="text-xl font-light tracking-[0.08em] text-foreground mb-6">You may also like</h2>
+            <PieceGrid pieces={related} />
+          </section>
+        )}
       </main>
 
       <Footer />

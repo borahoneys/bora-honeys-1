@@ -6,10 +6,15 @@ import Footer from '@/components/footer/footer'
 import { getClientDiaries } from '@/app/actions/client-diaries'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/client-diaries' },
-  title: 'Client Diaries',
-  description: "Real brides and clients in BORA HONEY'S couture: wedding stories, fittings and celebrations in hand-embroidered lehengas and gowns from New Delhi.",
+export async function generateMetadata(): Promise<Metadata> {
+  const entries = await getClientDiaries(true)
+  return {
+    alternates: { canonical: '/client-diaries' },
+    title: 'Client Diaries',
+    description: "Real brides and clients in BORA HONEY'S couture: wedding stories, fittings and celebrations in hand-embroidered lehengas and gowns from New Delhi.",
+    // Kept out of Google until the first story is added.
+    robots: entries.length ? undefined : { index: false, follow: true },
+  }
 }
 
 export default async function ClientDiariesPage() {
