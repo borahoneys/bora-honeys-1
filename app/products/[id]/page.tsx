@@ -79,7 +79,8 @@ async function ProductContent({ params }: PageProps) {
   const primaryCategory = categories[0]
   const productUrl = absoluteUrl(`/products/${id}`)
   const jsonLd = [
-    {
+    // Google rejects a Product without a price or reviews, so it is left out while prices are on request.
+    ...(hasPublicPrice(product.price) ? [{
       '@context': 'https://schema.org',
       '@type': 'Product',
       '@id': `${productUrl}#product`,
@@ -93,18 +94,16 @@ async function ProductContent({ params }: PageProps) {
       category: primaryCategory?.name,
       brand: { '@type': 'Brand', name: SITE_NAME },
       url: productUrl,
-      ...(hasPublicPrice(product.price) && {
-        offers: {
-          '@type': 'Offer',
-          url: productUrl,
-          priceCurrency: 'INR',
-          price: product.price,
-          availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/MadeToOrder',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: { '@id': `${SITE_URL}/#organization` },
-        },
-      }),
-    },
+      offers: {
+        '@type': 'Offer',
+        url: productUrl,
+        priceCurrency: 'INR',
+        price: product.price,
+        availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/MadeToOrder',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@id': `${SITE_URL}/#organization` },
+      },
+    }] : []),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

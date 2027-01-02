@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Header from '@/components/header/Header'
 import Footer from '@/components/footer/footer'
+import { whatsappLink } from '@/lib/pricing'
 
 const COUNTRY_CODES = [
     { code: '+91', label: 'IND', flag: '🇮🇳' },
@@ -38,10 +39,11 @@ export default function ContactUsPage() {
         const data = new FormData(form)
         const payload = {
             fullName: data.get('fullName'),
-            email: data.get('email'),
+            // Optional: left out when empty, so the form service doesn't reject a blank address.
+            email: data.get('email') || undefined,
             phone: `${countryCode}${data.get('phone')}`,
             subject,
-            service: data.get('service'),
+            service: data.get('service') ?? undefined,
             contactMethod: data.get('contactMethod'),
             message: data.get('message'),
         }
@@ -102,12 +104,11 @@ export default function ContactUsPage() {
                             {/* Email */}
                             <div className="space-y-2">
                                 <label className="block text-[10px] tracking-[0.35em] uppercase text-primary">
-                                    Email ID
+                                    Email ID (optional)
                                 </label>
                                 <input
                                     name="email"
                                     type="email"
-                                    required
                                     placeholder="Enter your email"
                                     className="w-full bg-transparent border border-primary/20 px-4 py-3.5 text-sm font-light text-foreground placeholder:text-white/25 focus:outline-none focus:border-primary/60 transition-colors"
                                 />
@@ -174,7 +175,8 @@ export default function ContactUsPage() {
                                 </div>
                             </div>
 
-                            {/* Select Service */}
+                            {/* Select Service: only needed for an appointment */}
+                            {subject === 'appointment' && (
                             <div className="space-y-2">
                                 <label className="block text-[10px] tracking-[0.35em] uppercase text-primary">
                                     Select Service
@@ -195,6 +197,7 @@ export default function ContactUsPage() {
                                     ))}
                                 </select>
                             </div>
+                            )}
 
                             {/* Preferred Contact Method */}
                             <div className="space-y-2">
@@ -203,13 +206,9 @@ export default function ContactUsPage() {
                                 </label>
                                 <select
                                     name="contactMethod"
-                                    required
-                                    defaultValue=""
+                                    defaultValue="WhatsApp"
                                     className="w-full bg-transparent border border-primary/20 px-4 py-3.5 text-sm font-light text-white/70 focus:outline-none focus:border-primary/60 transition-colors appearance-none cursor-pointer"
                                 >
-                                    <option value="" disabled className="bg-background text-white/30">
-                                        Select a method
-                                    </option>
                                     {CONTACT_METHODS.map((m) => (
                                         <option key={m} value={m} className="bg-background text-foreground">
                                             {m}
@@ -291,7 +290,7 @@ export default function ContactUsPage() {
                             <div className="space-y-4">
                                 <p className="text-[10px] tracking-[0.4em] uppercase text-primary">WhatsApp</p>
                                 <a
-                                    href="https://wa.me/918570873934"
+                                    href={whatsappLink("Hi, I'd like to know more about BORA HONEY'S couture.")}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-sm font-light text-white/70 hover:text-primary transition-colors"

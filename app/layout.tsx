@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import AppProviders from "@/components/providers/AppProviders";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, SITE_NAME, ADDRESS, absoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { preconnect } from "react-dom";
@@ -143,6 +144,7 @@ export default function RootLayout({
           ]}
         />
         <AppProviders>{children}</AppProviders>
+        <WhatsAppButton />
       </body>
     </html>
   );

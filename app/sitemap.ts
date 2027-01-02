@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: p.updatedAt,
         changeFrequency: 'weekly',
         priority: 0.8,
-        images: (p.images ?? []).slice(0, 5).map((i: { url: string }) => i.url),
+        images: (p.images ?? []).map((i: { url: string }) => i.url).filter((u: string) => /^https?:\/\//.test(u)).slice(0, 5),
       })
     }
     for (const c of collections) {
